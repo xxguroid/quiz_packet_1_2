@@ -345,7 +345,7 @@
 
     <!-- Board -->
     <div id="board-container">
-        <div id="board" style="grid-template-rows: repeat(6, 1fr); grid-template-columns: repeat(6, 1fr);"><div class="cell header">Забавный девайс - сегодня шарманка</div><div class="cell header">Актер-певец - сегодня О.Даль</div><div class="cell header">Второстепенная деталь - сегодня самовар</div><div class="cell header">Неизвестные роли - сегодня А. Демьяненко</div><div class="cell header">Игры в кино - сегодня карты</div><div class="cell header">Актёр в гриме - сегодня Дед Мороз</div><div class="cell value">100</div><div class="cell value">100</div><div class="cell value">100</div><div class="cell value">100</div><div class="cell value">100</div><div class="cell value">100</div><div class="cell value">200</div><div class="cell value">200</div><div class="cell value">200</div><div class="cell value">200</div><div class="cell value">200</div><div class="cell value">200</div><div class="cell value">300</div><div class="cell value">300</div><div class="cell value">300</div><div class="cell value">300</div><div class="cell value">300</div><div class="cell value">300</div><div class="cell value">400</div><div class="cell value">400</div><div class="cell value">400</div><div class="cell value">400</div><div class="cell value">400</div><div class="cell value answered">400</div><div class="cell value">500</div><div class="cell value">500</div><div class="cell value">500</div><div class="cell value">500</div><div class="cell value">500</div><div class="cell value answered">500</div></div>
+        <div id="board" style="grid-template-rows: repeat(6, 1fr); grid-template-columns: repeat(6, 1fr);"><div class="cell header">Забавный девайс - сегодня шарманка</div><div class="cell header">Актер-певец - сегодня О.Даль</div><div class="cell header">Второстепенная деталь - сегодня самовар</div><div class="cell header">Неизвестные роли - сегодня А. Демьяненко</div><div class="cell header">Игры в кино - сегодня карты</div><div class="cell header">Актёр в гриме - сегодня Дед Мороз</div><div class="cell value">100</div><div class="cell value">100</div><div class="cell value">100</div><div class="cell value">100</div><div class="cell value">100</div><div class="cell value">100</div><div class="cell value">200</div><div class="cell value">200</div><div class="cell value">200</div><div class="cell value">200</div><div class="cell value">200</div><div class="cell value">200</div><div class="cell value">300</div><div class="cell value">300</div><div class="cell value">300</div><div class="cell value">300</div><div class="cell value">300</div><div class="cell value">300</div><div class="cell value">400</div><div class="cell value">400</div><div class="cell value">400</div><div class="cell value">400</div><div class="cell value">400</div><div class="cell value">400</div><div class="cell value">500</div><div class="cell value">500</div><div class="cell value">500</div><div class="cell value">500</div><div class="cell value">500</div><div class="cell value">500</div></div>
     </div>
 
     <!-- Scoreboard -->
@@ -378,23 +378,23 @@
 
     <!-- Question Modal -->
     <div id="modal" class="">
-        <div id="modal-timer" class="">54</div>
+        <div id="modal-timer" class="">59</div>
         <div id="modal-active-player">Отвечает: Игрок 1</div>
-        <div id="modal-content">Назовите актера, именно его голосом говорит Лейстрейд, или фильм</div>
+        <div id="modal-content">Угадайте фильм по эпизоду без аудио</div>
         
-        <div id="modal-media" style="display: none;"></div>
+        <div id="modal-media" style="display: block;"></div>
         <div id="modal-options"></div>
         
         <div id="answer-block" class="">
-            <div id="answer-text">Игорь Ефимов. Кадр из кинофильма "Новогодние приключения Маши и Вити", 1975 г.</div>
+            <div id="answer-text">Женитьба Бальзаминова</div>
             <div id="answer-media"></div>
         </div>
         
         <div class="modal-btns">
-            <button class="modal-btn" id="btn-show-answer" onclick="toggleAnswer()" style="display: block;">Скрыть ответ</button>
-            <button class="modal-btn warning" id="btn-show-question" onclick="toggleQuestionMedia()" style="display: inline-block;">↩️ Вернуть вопрос</button>
-            <button class="modal-btn correct" id="btn-award-correct" onclick="handleAward(true)" style="display: block;">✅ Верно (+500)</button>
-            <button class="modal-btn wrong" id="btn-award-wrong" onclick="handleAward(false)" style="display: block;">❌ Неверно (-500)</button>
+            <button class="modal-btn" id="btn-show-answer" onclick="toggleAnswer()" style="display: block;">Показать ответ</button>
+            <button class="modal-btn warning" id="btn-show-question" onclick="toggleQuestionMedia()" style="display: none;">↩️ Вернуть вопрос</button>
+            <button class="modal-btn correct" id="btn-award-correct" onclick="handleAward(true)" style="display: block;">✅ Верно (+100)</button>
+            <button class="modal-btn wrong" id="btn-award-wrong" onclick="handleAward(false)" style="display: block;">❌ Неверно (-100)</button>
             <button class="modal-btn secondary" onclick="closeModal()">Закрыть</button>
         </div>
     </div>
@@ -2117,10 +2117,10 @@
                                     <option value="choice">С вариантами</option>
                                 </select>
                                 <select class="q-input" onchange="updateQ(4, 4, 'mediaType', this.value)">
-                                    <option value="none" selected="">Без медиа</option>
+                                    <option value="none">Без медиа</option>
                                     <option value="image">Картинка</option>
                                     <option value="audio">Аудио</option>
-                                    <option value="video">Видео</option>
+                                    <option value="video" selected="">Видео</option>
                                 </select>
                             </div>
                             <div class="q-row-main" style="grid-template-columns: 80px 1fr;">
@@ -2136,8 +2136,8 @@
                             <div class="q-row-main" style="grid-template-columns: 150px 130px 1fr; margin-top: 5px;">
                                 <span style="font-size:0.8em; color:#aaa; align-self:center;">Медиа ответа:</span>
                                 <select class="q-input" onchange="updateQ(4, 4, 'answerMediaType', this.value)">
-                                    <option value="none" selected="">Нет</option>
-                                    <option value="image">Картинка</option>
+                                    <option value="none">Нет</option>
+                                    <option value="image" selected="">Картинка</option>
                                     <option value="audio">Аудио</option>
                                     <option value="video">Видео</option>
                                 </select>
@@ -2970,9 +2970,9 @@
             ""
           ],
           "correctIndex": 0,
-          "mediaType": "none",
+          "mediaType": "video",
           "mediaUrl": "media/q55.mp4",
-          "answerMediaType": "none",
+          "answerMediaType": "image",
           "answerMediaUrl": "media/a55.png"
         }
       ]
